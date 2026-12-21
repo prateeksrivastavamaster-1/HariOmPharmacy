@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Diclofenac Pain Relief Gel">
+  <defs>
+    <linearGradient id="pack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff0d9"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1d4514" flood-opacity=".16"/></filter>
+  </defs>
+  <ellipse cx="200" cy="260" rx="105" ry="14" fill="#1d4514" opacity=".1"/>
+  <g filter="url(#shadow)">
+    <path d="M125 58h128l24 20v155H125z" fill="url(#pack)" stroke="#c87816" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M253 58v22h24" fill="none" stroke="#c87816" stroke-width="3"/>
+    <rect x="125" y="58" width="128" height="12" rx="5" fill="#c87816"/>
+    <rect x="143" y="91" width="92" height="54" rx="12" fill="#fff0d9"/>
+    <path d="M189 105v26m-13-13h26" stroke="#c87816" stroke-width="8" stroke-linecap="round"/>
+    <text x="189" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#c87816">HARIOM PHARMACY</text>
+    <text x="189" y="188" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#26351f">Diclofenac Pain</text>
+    <text x="189" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#4f6044">Relief Gel</text>
+    <rect x="145" y="218" width="88" height="5" rx="2.5" fill="#c87816" opacity=".35"/>
+  </g>
+</svg>
