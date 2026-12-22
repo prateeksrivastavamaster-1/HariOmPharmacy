@@ -479,11 +479,11 @@
     window.scrollTo(0, 0);
   }
 
-  function route() {
+  function route(isInitialLoad = false) {
     const hash = location.hash.slice(1);
     setMobileMenuOpen(false);
     closeDropdowns();
-    if (hash === "main") return; // skip link keeps the current page
+    if (hash === "main" && !isInitialLoad) return; // skip link keeps the current page
 
     const fileName = location.pathname.split("/").pop().toLowerCase();
     const params = new URLSearchParams(location.search);
@@ -1554,9 +1554,15 @@
   }
 
   async function init() {
+    const main = byId("main");
+    if (main) {
+      main.inert = true;
+      main.setAttribute("aria-busy", "true");
+    }
     setupChristmasTheme();
     bindEvents();
     wireRadiusDialog();
+    route(true);
     await loadState();
     applyProfile();
     if (byId("popular-grid")) renderHome();
@@ -1571,9 +1577,13 @@
     setupBackToTop();
     setupAppInstall();
     setupAutoUpdate();
-    window.addEventListener("hashchange", route);
-    route();
+    window.addEventListener("hashchange", () => route());
+    route(true);
     observeReveal();
+    if (main) {
+      main.inert = false;
+      main.removeAttribute("aria-busy");
+    }
   }
 
   init();
