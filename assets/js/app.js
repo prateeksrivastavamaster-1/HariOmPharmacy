@@ -1062,6 +1062,7 @@
       if (previousChoice === "within") confirmRadius();
       return;
     }
+    dialog.hidden = false;
 
     byId("radius-yes").onclick = () => {
       dialog.hidden = true;
@@ -1437,11 +1438,11 @@
         }
       });
 
-      if (!document.querySelector(".christmas-snow")) {
+      if (byId("view-home")?.querySelector(".hero") && !document.querySelector(".christmas-snow")) {
         const snow = document.createElement("div");
         snow.className = "christmas-snow";
         snow.setAttribute("aria-hidden", "true");
-        for (let i = 0, count = window.innerWidth < 560 ? 32 : 52; i < count; i += 1) {
+        for (let i = 0, count = window.innerWidth < 560 ? 8 : 18; i < count; i += 1) {
           const flake = document.createElement("i");
           flake.className = "snowflake";
           flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
@@ -1457,13 +1458,13 @@
         document.body.appendChild(snow);
       }
 
-      if (!document.querySelector(".christmas-lights")) {
+      if (byId("view-home")?.querySelector(".hero") && !document.querySelector(".christmas-lights")) {
         const lights = document.createElement("div");
         lights.className = "christmas-lights";
         lights.setAttribute("aria-hidden", "true");
-        for (let i = 0; i < 40; i += 1) {
+        for (let i = 0; i < 16; i += 1) {
           const bulb = document.createElement("i");
-          bulb.style.left = `${(i / 39) * 100}%`;
+          bulb.style.left = `${(i / 15) * 100}%`;
           lights.appendChild(bulb);
         }
         document.body.appendChild(lights);
