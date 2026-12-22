@@ -1408,7 +1408,152 @@
     });
   }
 
+  function setupChristmasTheme() {
+    const STORAGE_KEY = "hariom-christmas-theme";
+    let enabled = localStorage.getItem(STORAGE_KEY) !== "off";
+
+    const removeTheme = () => {
+      document.body.classList.remove("christmas-theme");
+      document.querySelectorAll(".christmas-snow, .christmas-lights, .christmas-hero-santa, .christmas-promo").forEach((element) => element.remove());
+      document.querySelectorAll(".christmas-logo-wrap").forEach((wrap) => {
+        const logo = wrap.querySelector(".brand-logo");
+        if (logo) wrap.replaceWith(logo);
+      });
+      const hero = byId("view-home")?.querySelector(".hero");
+      const heading = hero?.querySelector("h1");
+      const paragraph = hero?.querySelector(":scope > .container > p");
+      if (heading?.dataset.originalHtml) heading.innerHTML = heading.dataset.originalHtml;
+      if (paragraph?.dataset.originalHtml) paragraph.innerHTML = paragraph.dataset.originalHtml;
+    };
+
+    const enableTheme = () => {
+      document.body.classList.add("christmas-theme");
+      document.querySelectorAll(".brand-logo").forEach((logo) => {
+        if (!logo.parentElement.classList.contains("christmas-logo-wrap")) {
+          const wrap = document.createElement("span");
+          wrap.className = "christmas-logo-wrap";
+          logo.before(wrap);
+          wrap.appendChild(logo);
+        }
+      });
+
+      if (!document.querySelector(".christmas-snow")) {
+        const snow = document.createElement("div");
+        snow.className = "christmas-snow";
+        snow.setAttribute("aria-hidden", "true");
+        for (let i = 0, count = window.innerWidth < 560 ? 32 : 52; i < count; i += 1) {
+          const flake = document.createElement("i");
+          flake.className = "snowflake";
+          flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
+          flake.style.setProperty("--snow-size", `${3 + Math.random() * 7}px`);
+          flake.style.setProperty("--snow-opacity", `${0.38 + Math.random() * 0.62}`);
+          flake.style.setProperty("--snow-duration", `${8 + Math.random() * 10}s`);
+          flake.style.setProperty("--snow-delay", `${-Math.random() * 18}s`);
+          const drift = -45 + Math.random() * 90;
+          flake.style.setProperty("--snow-drift", `${drift}px`);
+          flake.style.setProperty("--snow-drift-end", `${drift * -0.45}px`);
+          snow.appendChild(flake);
+        }
+        document.body.appendChild(snow);
+      }
+
+      if (!document.querySelector(".christmas-lights")) {
+        const lights = document.createElement("div");
+        lights.className = "christmas-lights";
+        lights.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 40; i += 1) {
+          const bulb = document.createElement("i");
+          bulb.style.left = `${(i / 39) * 100}%`;
+          lights.appendChild(bulb);
+        }
+        document.body.appendChild(lights);
+      }
+
+      const hero = byId("view-home")?.querySelector(".hero");
+      if (hero) {
+        const heading = hero.querySelector("h1");
+        const paragraph = hero.querySelector(":scope > .container > p");
+        if (heading && !heading.dataset.originalHtml) heading.dataset.originalHtml = heading.innerHTML;
+        if (paragraph && !paragraph.dataset.originalHtml) paragraph.dataset.originalHtml = paragraph.innerHTML;
+        if (heading) heading.innerHTML = 'A Season of Care <span class="highlight">&amp; Happiness!</span>';
+        if (paragraph) paragraph.textContent = "Your Health is Our Greatest Gift.";
+
+        if (!hero.querySelector(".christmas-hero-santa")) {
+          const santa = document.createElement("div");
+          santa.className = "christmas-hero-santa";
+          santa.setAttribute("aria-hidden", "true");
+          santa.innerHTML = `<svg viewBox="0 0 220 250" role="img">
+            <ellipse cx="108" cy="230" rx="74" ry="10" fill="#0b2d1d" opacity=".28"/>
+            <g class="christmas-bag">
+              <path d="M125 137c24-4 45 5 57 23 10 15 13 35 10 55-28 14-70 16-104 4-4-19-2-39 8-58 7-13 16-21 29-24z" fill="#d7b66a"/>
+              <path d="M104 150c19 2 47 2 68 13" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/>
+              <path d="M132 156v50M122 164h20" stroke="#174a32" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <circle cx="98" cy="92" r="43" fill="#f2c8a5"/>
+            <path d="M58 91c3-47 75-70 88-3-22-12-66-13-88 3z" fill="#b8202d"/>
+            <path d="M64 85c14-16 48-27 72-10" fill="none" stroke="#fffdf7" stroke-width="16" stroke-linecap="round"/>
+            <circle cx="137" cy="55" r="12" fill="#fffdf7"/>
+            <path d="M44 100c10 8 23 12 34 11-4 23-24 34-39 21-12-10-10-25 5-32z" fill="#b8202d"/>
+            <path d="M141 100c13-3 27 3 32 16 5 14-6 27-20 24-11-2-18-13-17-25z" fill="#b8202d"/>
+            <circle cx="82" cy="91" r="4" fill="#174a32"/>
+            <circle cx="112" cy="91" r="4" fill="#174a32"/>
+            <path d="M86 112c9 8 21 8 29 0" fill="none" stroke="#fffdf7" stroke-width="5" stroke-linecap="round"/>
+            <path d="M54 137c19-17 71-16 91 3l13 65H40z" fill="#b8202d"/>
+            <path d="M92 136v68M54 151l83 11" fill="none" stroke="#fffdf7" stroke-width="10"/>
+            <circle cx="98" cy="159" r="7" fill="#174a32"/>
+            <circle cx="99" cy="186" r="7" fill="#174a32"/>
+          </svg>`;
+          hero.querySelector(".container").appendChild(santa);
+        }
+
+        if (!hero.nextElementSibling?.classList.contains("christmas-promo")) {
+          const promo = document.createElement("aside");
+          promo.className = "christmas-promo";
+          promo.setAttribute("aria-label", "Christmas pharmacy promotion");
+          promo.innerHTML = `<div class="container">
+            <div class="christmas-promo__card">
+              <div class="christmas-promo__icon" aria-hidden="true">🎁</div>
+              <div>
+                <h2>A Season of Care &amp; Happiness!</h2>
+                <p>Your Health is Our Greatest Gift. Genuine medicines and trusted care for every family.</p>
+              </div>
+              <a class="btn" href="shop.html">Shop festive care</a>
+            </div>
+          </div>`;
+          hero.after(promo);
+        }
+      }
+    };
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "christmas-toggle";
+    toggle.setAttribute("aria-label", "Toggle Christmas theme");
+    toggle.setAttribute("aria-pressed", String(enabled));
+    toggle.innerHTML = '<span class="christmas-toggle__icon" aria-hidden="true">🎄</span><span class="christmas-toggle__label">Theme</span>';
+    const placeToggle = () => {
+      if (window.matchMedia("(max-width: 560px)").matches) {
+        document.querySelector(".mobile-menu .container")?.appendChild(toggle);
+      } else {
+        document.querySelector(".header-actions")?.prepend(toggle);
+      }
+    };
+    placeToggle();
+    window.matchMedia("(max-width: 560px)").addEventListener("change", placeToggle);
+    toggle.addEventListener("click", () => {
+      enabled = !enabled;
+      localStorage.setItem(STORAGE_KEY, enabled ? "on" : "off");
+      toggle.setAttribute("aria-pressed", String(enabled));
+      if (enabled) enableTheme();
+      else removeTheme();
+    });
+
+    if (enabled) enableTheme();
+    else removeTheme();
+  }
+
   async function init() {
+    setupChristmasTheme();
     bindEvents();
     wireRadiusDialog();
     await loadState();

@@ -914,3 +914,325 @@ th, td { overflow-wrap: anywhere; }
   .icon-btn { width: 38px; height: 38px; }
 }
 
+/* Christmas theme overlay */
+.christmas-snow,
+.christmas-lights {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 64;
+  pointer-events: none;
+}
+
+.christmas-snow {
+  inset: 0;
+  z-index: 65;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -24px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
+  opacity: var(--snow-opacity);
+  animation: christmas-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes christmas-snowfall {
+  0% { transform: translate3d(0, -24px, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--snow-drift), 55vh, 0) rotate(180deg); }
+  100% { transform: translate3d(var(--snow-drift-end), calc(100vh + 30px), 0) rotate(360deg); }
+}
+
+@media (max-width: 560px) {
+  .christmas-lights { top: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation-duration: 14s; }
+  .christmas-toggle__icon,
+  .christmas-promo__santa,
+  .christmas-lights i { animation: none !important; }
+}
+
+/* Premium Christmas decoration and controls */
+.christmas-theme {
+  --christmas-red: #b8202d;
+  --christmas-gold: #d7b66a;
+  --christmas-evergreen: #174a32;
+  --christmas-white: #fffdf7;
+}
+
+.christmas-toggle {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid rgba(215, 182, 106, 0.75);
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #174a32;
+  font: 700 0.82rem var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(23, 74, 50, 0.12);
+}
+
+.christmas-toggle__icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #b8202d;
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1;
+  animation: christmas-gentle-pulse 2.8s ease-in-out infinite;
+}
+
+.christmas-toggle[aria-pressed="false"] .christmas-toggle__icon {
+  background: #758477;
+  animation: none;
+}
+
+@keyframes christmas-gentle-pulse {
+  50% { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(184, 32, 45, 0.10); }
+}
+
+.christmas-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.christmas-logo-wrap::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: -1px;
+  top: -7px;
+  width: 24px;
+  height: 18px;
+  transform: rotate(-18deg);
+  border-radius: 18px 18px 4px 4px;
+  background: linear-gradient(135deg, #cf303a 0 68%, #f6f1df 68%);
+  filter: drop-shadow(0 2px 2px rgba(23, 74, 50, 0.18));
+}
+
+.christmas-logo-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 1px;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fffdf7;
+  box-shadow: 0 1px 2px rgba(23, 74, 50, 0.18);
+}
+
+.christmas-lights {
+  top: 99px;
+  height: 14px;
+  background: linear-gradient(180deg, transparent 0 4px, rgba(255, 255, 255, 0.1) 5px, transparent 6px);
+  overflow: hidden;
+}
+
+.christmas-lights i {
+  position: absolute;
+  top: 2px;
+  width: 7px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--christmas-red);
+  box-shadow: 0 2px 8px currentColor;
+  animation: christmas-light-glow 2.4s ease-in-out infinite alternate;
+}
+
+.christmas-lights i:nth-child(4n + 2) { background: #d7b66a; color: #d7b66a; animation-delay: -.6s; }
+.christmas-lights i:nth-child(4n + 3) { background: #fffdf7; color: #fffdf7; animation-delay: -1.2s; }
+.christmas-lights i:nth-child(4n + 4) { background: #2c7a50; color: #2c7a50; animation-delay: -1.8s; }
+
+@keyframes christmas-light-glow {
+  from { opacity: .55; filter: brightness(.8); }
+  to { opacity: 1; filter: brightness(1.25); }
+}
+
+.christmas-theme .hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(215, 182, 106, 0.20), transparent 22%),
+    linear-gradient(135deg, #123c29, #1f5a3a 60%, #174a32);
+}
+
+.christmas-theme .hero h1 .highlight {
+  color: #f4d98a;
+  text-shadow: 0 2px 16px rgba(215, 182, 106, 0.22);
+}
+
+.christmas-hero-santa {
+  position: absolute;
+  z-index: 2;
+  right: 43%;
+  bottom: 18px;
+  width: 155px;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 10px rgba(9, 43, 25, 0.28));
+}
+
+.christmas-hero-santa svg { display: block; width: 100%; height: auto; }
+.christmas-hero-santa .christmas-bag { animation: christmas-bag-sway 3.2s ease-in-out infinite alternate; transform-origin: 130px 190px; }
+@keyframes christmas-bag-sway { to { transform: rotate(2deg); } }
+
+.christmas-promo {
+  position: relative;
+  z-index: 4;
+  margin: 24px 0 0;
+  pointer-events: auto;
+}
+
+.christmas-theme .christmas-promo + .trust-strip {
+  margin-top: 24px;
+}
+
+.christmas-promo__card {
+  display: grid;
+  grid-template-columns: 82px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 112px;
+  padding: 16px 20px;
+  border: 1px solid rgba(215, 182, 106, 0.82);
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent),
+    linear-gradient(135deg, #b8202d, #8f1724);
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(74, 24, 24, 0.22);
+  overflow: hidden;
+}
+
+.christmas-promo__icon {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border: 1px solid rgba(215, 182, 106, 0.75);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+  font-size: 2.2rem;
+}
+
+.christmas-promo h2 { margin: 0 0 4px; color: #fff; font-size: clamp(1.25rem, 2.4vw, 1.65rem); }
+.christmas-promo p { margin: 0; color: #f7e9e9; font-size: 1rem; }
+.christmas-promo .btn { border: 1px solid #fff0b9; background: #d7b66a; color: #4c3511; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .christmas-hero-santa { right: 22%; bottom: 8px; width: 120px; opacity: .8; }
+  .christmas-promo { margin-top: 18px; }
+  .christmas-toggle__label { display: none; }
+  .christmas-toggle { padding: 0 10px; }
+  .christmas-theme .christmas-promo + .trust-strip { margin-top: 18px; }
+}
+
+@media (max-width: 560px) {
+  .christmas-theme .hero { min-height: 0; }
+  .christmas-theme .hero .container {
+    position: relative;
+  }
+  .christmas-logo-wrap::before { left: -2px; top: -5px; width: 17px; height: 13px; }
+  .christmas-logo-wrap::after { left: 0; top: -8px; width: 6px; height: 6px; }
+  .christmas-theme .header__bar {
+    gap: 6px;
+  }
+  .christmas-theme .brand-logo {
+    height: 38px;
+  }
+  .christmas-theme .header-actions {
+    gap: 4px;
+  }
+  .christmas-theme .header-actions .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .christmas-toggle {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+  .christmas-theme .header-actions > .christmas-toggle {
+    display: none;
+  }
+  .christmas-theme .mobile-menu .christmas-toggle {
+    display: inline-grid;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 6px 0 4px;
+    grid-auto-flow: column;
+    justify-content: center;
+  }
+  .christmas-theme .mobile-menu .christmas-toggle__label {
+    display: inline;
+  }
+  .christmas-hero-santa {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 96px;
+    margin: 6px 0 -58px auto;
+    opacity: 1;
+  }
+  .christmas-promo {
+    margin: 14px 0 0;
+  }
+  .christmas-theme .christmas-promo + .trust-strip { margin-top: 14px; }
+  .christmas-promo__card {
+    grid-template-columns: 58px 1fr;
+    gap: 10px;
+    min-height: 106px;
+    padding: 13px;
+    border-radius: 18px;
+  }
+  .christmas-promo__icon { width: 58px; height: 58px; font-size: 1.55rem; }
+  .christmas-promo h2 { font-size: 1.05rem; }
+  .christmas-promo p { font-size: 0.86rem; }
+  .christmas-promo .btn { grid-column: 1 / -1; width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .christmas-theme .header__bar {
+    gap: 3px;
+  }
+  .christmas-theme .brand-logo {
+    height: 34px;
+  }
+  .christmas-theme .header-actions .header-call,
+  .christmas-theme .header-actions .header-saved {
+    display: none;
+  }
+  .christmas-theme .header-actions .icon-btn,
+  .christmas-toggle {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+  }
+  .christmas-promo__card {
+    grid-template-columns: 50px 1fr;
+  }
+  .christmas-promo__icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
