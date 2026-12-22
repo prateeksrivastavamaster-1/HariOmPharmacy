@@ -1125,7 +1125,9 @@
   function setupAppInstall() {
     if (!isHostedApp()) return;
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* installing is optional */ });
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch((error) => {
+        console.error("Could not register app offline support:", error);
+      });
     }
     if (isStandalone()) return; // already running as an app
 
@@ -1584,6 +1586,7 @@
       main.inert = false;
       main.removeAttribute("aria-busy");
     }
+    document.body.classList.remove("app-loading");
   }
 
   init();
